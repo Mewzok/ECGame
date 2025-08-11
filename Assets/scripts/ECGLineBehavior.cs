@@ -1,8 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class ECGLineBehavior : MonoBehaviour
-{
+public class ECGLineBehavior : MonoBehaviour {
     public LineRenderer lineRenderer;
     public float xSpacing = 0.1f; // spacing between points in the x direction
     public float scrollSpeed = 6f; // speed at which the line scrolls
@@ -15,14 +14,12 @@ public class ECGLineBehavior : MonoBehaviour
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
+    void Start() {
         lineRenderer.positionCount = 0;
     }
 
     // Update is called once per frame
-    void Update()
-    {
+    void Update() {
         // adjust scroll speed based on point spacing and rate
         scrollSpeed = xSpacing * pointRate;
 
@@ -42,7 +39,7 @@ public class ECGLineBehavior : MonoBehaviour
         }
 
         // remove points off screen
-        if(points.Count > 0 && points[0].x < cutOffX) {
+        if (points.Count > 0 && points[0].x < cutOffX) {
             points.RemoveAt(0);
         }
 
